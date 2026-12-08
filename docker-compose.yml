@@ -21,6 +21,11 @@ services:
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
   webapp-service:
     # NOTE: container name conflict を防ぐため gemini- をつけている。
@@ -46,12 +51,13 @@ services:
       # Pipenv 仮想環境を webapp ディレクトリ内に作るための設定。
       - PIPENV_VENV_IN_PROJECT=${PIPENV_VENV_IN_PROJECT}
       - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS}
       - MYSQL_DATABASE=${MYSQL_DATABASE}
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_HOSTNAME=${MYSQL_HOSTNAME}
       - MYSQL_PORT=${MYSQL_PORT}
-      - APP_HOST=${APP_HOST}
     depends_on:
-      - mysql-service
+      mysql-service:
+        condition: service_healthy

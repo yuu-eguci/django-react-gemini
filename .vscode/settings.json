@@ -3,7 +3,7 @@
         "activityBar.background": "#2B3168",
     },
     "python.autoComplete.extraPaths": [
-        "${workspaceFolder}/webapp/.venv/lib/python3.13/site-packages"
+        "${workspaceFolder}/webapp/.venv/lib/python3.14/site-packages"
     ],
 
     // 以下のような考えで、 Pylance の reportMissingModuleSource を無効化。
@@ -36,7 +36,7 @@
     },
     // Mypy 拡張機能が pyproject.toml を読み込むようにするための設定。
     "mypy-type-checker.args": [
-        "\"mypy-type-checker.args\" = [\"--config-file=./webapp/pyproject.toml\"]"
+        "--config-file=./webapp/pyproject.toml"
     ],
 
     // このリポジトリの Python は Docker 内部にある。 Ruff からは使用不可。
